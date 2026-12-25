@@ -10,7 +10,7 @@ export function encodeShareLink({ preset, seed, engine, params, defaults }) {
   q.set('v', String(SHARE_LINK_VERSION));
   if (preset) q.set('preset', preset);
   if (seed !== undefined && seed !== null && seed !== '') q.set('seed', String(seed));
-  if (engine) q.set('engine', String(engine));
+  if (engine) q.set('eng', String(engine));
   for (const [name, value] of Object.entries(params || {})) {
     if (defaults && String(defaults[name]) === String(value)) continue;
     q.set(`p.${name}`, String(value));
@@ -21,7 +21,7 @@ export function encodeShareLink({ preset, seed, engine, params, defaults }) {
 export function decodeShareLink(search, { presets = [], schema = [] } = {}) {
   const q = new URLSearchParams(search || '');
   const warnings = [];
-  const out = { preset: null, seed: null, engine: q.get('engine'), params: {}, warnings };
+  const out = { preset: null, seed: null, engine: q.get('eng'), params: {}, warnings };
   if (!q.has('v') && !q.has('preset') && !q.has('seed')) return out;
   const v = q.get('v');
   if (v !== null && v !== String(SHARE_LINK_VERSION)) {
